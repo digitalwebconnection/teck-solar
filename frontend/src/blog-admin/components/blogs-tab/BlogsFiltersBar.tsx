@@ -15,37 +15,37 @@ export const BlogsFiltersBar: React.FC<BlogsFiltersBarProps> = ({
   onClearFilters,
 }) => {
   return (
-    <div className="flex flex-col md:flex-row gap-2.5 items-stretch md:items-center justify-between">
-      {/* Search Bar */}
-      <div className="relative flex-1 min-w-[200px]">
+    <div className="px-6 py-3 bg-slate-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/50">
+      {/* Left: Search Input */}
+      <div className="relative w-full sm:w-72">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
         <input
           type="text"
-          placeholder="Search by blog title or excerpt..."
+          placeholder="Search by title or excerpt..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full pl-9 pr-9 py-2 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-800 placeholder-slate-400 focus:border-[#155DFC] focus:ring-1 focus:ring-[#155DFC]/20 outline-none transition-all shadow-2xs"
+          className="w-full pl-9 pr-8 py-2 bg-white/80 hover:bg-white focus:bg-white text-xs font-medium text-slate-800 placeholder-slate-400 rounded-xl border border-slate-200/80 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 shadow-2xs outline-none transition-all"
         />
         {searchQuery && (
           <button
             type="button"
             onClick={() => setSearchQuery("")}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-slate-900/10 hover:bg-slate-900/20 text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
             title="Clear search"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-2.5 h-2.5" />
           </button>
         )}
       </div>
 
-      {/* Filter Dropdowns & Reset */}
+      {/* Right: Dropdowns & Reset */}
       <div className="flex items-center gap-2 flex-wrap">
-        {/* Category Filter */}
-        <div className="relative min-w-[140px] sm:min-w-[160px] flex-1 sm:flex-initial">
+        {/* Category Dropdown */}
+        <div className="relative min-w-[130px] sm:min-w-[145px]">
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="w-full appearance-none pl-8 pr-7 py-2 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 focus:border-[#155DFC] focus:ring-1 focus:ring-[#155DFC]/20 outline-none transition-all cursor-pointer shadow-2xs hover:bg-slate-50"
+            className="w-full appearance-none pl-8 pr-7 py-2 bg-white/80 hover:bg-white focus:bg-white text-xs font-semibold text-slate-700 rounded-xl border border-slate-200/80 focus:border-blue-500 shadow-2xs outline-none transition-all cursor-pointer truncate"
             title="Filter by category"
           >
             <option value="All">All Categories</option>
@@ -59,12 +59,12 @@ export const BlogsFiltersBar: React.FC<BlogsFiltersBarProps> = ({
           <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
 
-        {/* Reader Territory Filter */}
-        <div className="relative min-w-[140px] sm:min-w-[160px] flex-1 sm:flex-initial">
+        {/* Territory Dropdown */}
+        <div className="relative min-w-[130px] sm:min-w-[145px]">
           <select
             value={countryFilter}
             onChange={(e) => setCountryFilter(e.target.value)}
-            className="w-full appearance-none pl-8 pr-7 py-2 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 focus:border-[#155DFC] focus:ring-1 focus:ring-[#155DFC]/20 outline-none transition-all cursor-pointer shadow-2xs hover:bg-slate-50"
+            className="w-full appearance-none pl-8 pr-7 py-2 bg-white/80 hover:bg-white focus:bg-white text-xs font-semibold text-slate-700 rounded-xl border border-slate-200/80 focus:border-blue-500 shadow-2xs outline-none transition-all cursor-pointer truncate"
             title="Filter by reader territory"
           >
             <option value="All">All Territories</option>
@@ -83,10 +83,10 @@ export const BlogsFiltersBar: React.FC<BlogsFiltersBarProps> = ({
           <button
             type="button"
             onClick={onClearFilters}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-rose-700 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 rounded-xl transition-all cursor-pointer shrink-0 shadow-2xs"
             title="Reset all search and filter fields"
           >
-            <RotateCcw className="w-3 h-3" />
+            <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset</span>
           </button>
         )}

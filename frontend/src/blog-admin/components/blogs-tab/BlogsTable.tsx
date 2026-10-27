@@ -35,26 +35,30 @@ export const BlogsTable: React.FC<BlogsTableProps> = ({
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-24">
-        <div className="w-8 h-8 border-3 border-blue-600 border-t-transparent rounded-full animate-spin" />
+      <div className="flex items-center justify-center py-20">
+        <div className="w-7 h-7 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   if (blogs.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-24 text-slate-400">
+      <div className="flex flex-col items-center justify-center py-20 text-slate-500 text-center">
         {isTrashView ? (
           <>
-            <Trash2 className="w-12 h-12 mb-3 opacity-30 text-rose-500" />
-            <p className="font-bold text-sm text-slate-700">Trash is Empty</p>
-            <p className="text-xs mt-1">No deleted blog posts in the trash bin.</p>
+            <div className="w-12 h-12 rounded-xl bg-rose-500/10 text-rose-600 flex items-center justify-center mb-2.5 border border-rose-500/15 shadow-2xs">
+              <Trash2 className="w-6 h-6 text-rose-600" />
+            </div>
+            <p className="font-semibold text-sm text-slate-900">Trash is Empty</p>
+            <p className="text-xs text-slate-400 mt-0.5">No deleted blog posts in the trash bin.</p>
           </>
         ) : (
           <>
-            <FileText className="w-12 h-12 mb-3 opacity-30 text-blue-500" />
-            <p className="font-bold text-sm text-slate-700">No blog posts found</p>
-            <p className="text-xs mt-1">Create your first post using the button above.</p>
+            <div className="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center mb-2.5 border border-blue-500/15 shadow-2xs">
+              <FileText className="w-6 h-6 text-blue-600" />
+            </div>
+            <p className="font-semibold text-sm text-slate-900">No blog posts found</p>
+            <p className="text-xs text-slate-400 mt-0.5">Create your first post using the button above.</p>
           </>
         )}
       </div>
@@ -63,11 +67,11 @@ export const BlogsTable: React.FC<BlogsTableProps> = ({
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-xs">
+      <table className="w-full text-left border-collapse text-xs">
         <thead>
-          <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-500">
+          <tr className="bg-slate-50/70 border-b border-slate-200/60 text-[11px] font-semibold text-slate-500 uppercase tracking-wider select-none">
             {/* Select All Checkbox */}
-            <th className="px-4 py-3.5 w-10 text-center">
+            <th className="py-3 px-4 w-12 text-center align-middle">
               <button
                 type="button"
                 onClick={onToggleSelectAll}
@@ -79,87 +83,75 @@ export const BlogsTable: React.FC<BlogsTableProps> = ({
                 ) : isPartiallySelected ? (
                   <MinusSquare className="w-4 h-4 text-blue-600" />
                 ) : (
-                  <Square className="w-4 h-4" />
+                  <Square className="w-4 h-4 text-slate-300" />
                 )}
               </button>
             </th>
 
-            {/* Photo Column Header */}
-            <th className="w-16 px-3 py-3.5 text-center text-[11px] font-black uppercase tracking-wider">
+            {/* Photo Column */}
+            <th className="w-16 py-3 px-2 text-center align-middle">
               Photo
             </th>
 
             {/* Title & Info */}
-            <th className="px-4 py-3.5 text-left text-[11px] font-black uppercase tracking-wider">
-              Title &amp; Info
+            <th className="py-3 px-4 min-w-[280px] align-middle">
+              Article Details
             </th>
 
-            {/* Sortable Date Column */}
-            <th className="px-4 py-3.5 text-left text-[11px] font-black uppercase tracking-wider hidden sm:table-cell">
+            {/* Date Column */}
+            <th className="py-3 px-4 hidden sm:table-cell w-36 align-middle">
               <button
                 type="button"
                 onClick={() => onToggleSort("date")}
-                className="inline-flex items-center gap-1.5 hover:text-slate-800 transition-colors cursor-pointer select-none group"
-                title={`Sort by date (${
-                  sortBy === "date"
-                    ? sortOrder === "desc"
-                      ? "currently newest first"
-                      : "currently oldest first"
-                    : "click to sort by publication date"
-                })`}
+                className="inline-flex items-center gap-1.5 hover:text-slate-900 transition-colors cursor-pointer select-none group"
+                title="Sort by date"
               >
-                <span className={sortBy === "date" ? "text-blue-600 font-extrabold" : ""}>
-                  DATE
+                <span className={sortBy === "date" ? "text-blue-600 font-bold" : ""}>
+                  Date
                 </span>
                 <span className="inline-flex flex-col -space-y-1">
                   <ChevronUp
-                    className={`w-2.5 h-2.5 transition-colors ${
+                    className={`w-2.5 h-2.5 ${
                       sortBy === "date" && sortOrder === "asc"
-                        ? "text-blue-600 stroke-[3]"
-                        : "text-slate-300 group-hover:text-slate-400"
+                        ? "text-blue-600 stroke-[2.5]"
+                        : "text-slate-400"
                     }`}
                   />
                   <ChevronDown
-                    className={`w-2.5 h-2.5 transition-colors ${
+                    className={`w-2.5 h-2.5 ${
                       sortBy === "date" && sortOrder === "desc"
-                        ? "text-blue-600 stroke-[3]"
-                        : "text-slate-300 group-hover:text-slate-400"
+                        ? "text-blue-600 stroke-[2.5]"
+                        : "text-slate-400"
                     }`}
                   />
                 </span>
               </button>
             </th>
 
-            {/* Sortable Views Column */}
-            <th className="px-4 py-3.5 text-center text-[11px] font-black uppercase tracking-wider">
+            {/* Views Column */}
+            <th className="py-3 px-4 text-center w-28 align-middle">
               <button
                 type="button"
                 onClick={() => onToggleSort("views")}
-                className="inline-flex items-center gap-1.5 hover:text-slate-800 transition-colors cursor-pointer select-none group mx-auto"
-                title={`Sort by total views (${
-                  sortBy === "views"
-                    ? sortOrder === "desc"
-                      ? "currently highest first"
-                      : "currently lowest first"
-                    : "click to sort by total views"
-                })`}
+                className="inline-flex items-center gap-1.5 hover:text-slate-900 transition-colors cursor-pointer select-none group mx-auto"
+                title="Sort by views"
               >
-                <span className={sortBy === "views" ? "text-blue-600 font-extrabold" : ""}>
+                <span className={sortBy === "views" ? "text-blue-600 font-bold" : ""}>
                   Views
                 </span>
                 <span className="inline-flex flex-col -space-y-1">
                   <ChevronUp
-                    className={`w-2.5 h-2.5 transition-colors ${
+                    className={`w-2.5 h-2.5 ${
                       sortBy === "views" && sortOrder === "asc"
-                        ? "text-blue-600 stroke-[3]"
-                        : "text-slate-300 group-hover:text-slate-400"
+                        ? "text-blue-600 stroke-[2.5]"
+                        : "text-slate-400"
                     }`}
                   />
                   <ChevronDown
-                    className={`w-2.5 h-2.5 transition-colors ${
+                    className={`w-2.5 h-2.5 ${
                       sortBy === "views" && sortOrder === "desc"
-                        ? "text-blue-600 stroke-[3]"
-                        : "text-slate-300 group-hover:text-slate-400"
+                        ? "text-blue-600 stroke-[2.5]"
+                        : "text-slate-400"
                     }`}
                   />
                 </span>
@@ -167,18 +159,18 @@ export const BlogsTable: React.FC<BlogsTableProps> = ({
             </th>
 
             {/* Status Header */}
-            <th className="px-4 py-3.5 text-left text-[11px] font-black uppercase tracking-wider">
+            <th className="py-3 px-4 w-32 align-middle">
               Status
             </th>
 
             {/* Actions Header */}
-            <th className="px-4 py-3.5 text-right text-[11px] font-black uppercase tracking-wider">
+            <th className="py-3 px-4 text-right w-28 align-middle">
               Actions
             </th>
           </tr>
         </thead>
 
-        <tbody className="divide-y divide-slate-100">
+        <tbody className="divide-y divide-slate-100/70">
           {blogs.map((blog) => (
             <BlogTableRow
               key={blog._id}

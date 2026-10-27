@@ -92,7 +92,7 @@ const GEO_COORDS: Record<string, [number, number]> = {
   NZ: [174.8860, -40.9006], // New Zealand
 };
 
-export const WorldMapViewer: React.FC<WorldMapViewerProps> = ({
+const WorldMapViewerComponent: React.FC<WorldMapViewerProps> = ({
   countries,
   hoveredCode,
   onHoverCountry,
@@ -125,8 +125,8 @@ export const WorldMapViewer: React.FC<WorldMapViewerProps> = ({
       features: inhabitedFeatures,
     };
 
-    // Setup Flat Mercator projection precisely fitted into 800x500 viewport (zero clipping on all edges)
-    const proj = geoMercator().fitExtent([[25, 18], [775, 482]], inhabited as any);
+    // Setup Flat Mercator projection precisely fitted into 800x380 viewport (zero clipping on all edges)
+    const proj = geoMercator().fitExtent([[20, 12], [780, 368]], inhabited as any);
     const pathGen = geoPath().projection(proj);
 
     // Straight Flat Graticule Grid Lines (30° parallels and meridians)
@@ -210,39 +210,44 @@ export const WorldMapViewer: React.FC<WorldMapViewerProps> = ({
     };
   }, [activeCode, activeCountryMap, countryFeatures, countryCentroids]);
 
-  // Handle Country Hover
+  // Handle Country Hover (Debounced to prevent re-render flooding)
   const handleCountryMouseEnter = (
     _e: React.MouseEvent<SVGPathElement | SVGGElement>,
     alpha2: string,
     name: string
   ) => {
-    setInternalHover(alpha2 || name);
-    onHoverCountry?.(alpha2 || null);
+    const next = alpha2 || name;
+    if (activeCode !== next) {
+      setInternalHover(next);
+      onHoverCountry?.(alpha2 || null);
+    }
   };
 
   const handleCountryMouseLeave = () => {
-    setInternalHover(null);
-    onHoverCountry?.(null);
+    if (activeCode !== null) {
+      setInternalHover(null);
+      onHoverCountry?.(null);
+    }
   };
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-3xl bg-gradient-to-b from-slate-50 via-white to-slate-100/70 border border-slate-200/90 shadow-xs flex flex-col ${className}`}
+      className={`relative w-full overflow-hidden rounded-3xl bg-white/40 backdrop-blur-md transform-gpu border-0 shadow-[0_8px_24px_-4px_rgba(15,23,42,0.06)] flex flex-col ${className}`}
     >
       {/* ── Top Map HUD Header (Dedicated Top Margin - Not Overlapping Map) ── */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-3.5 pb-1 select-none">
         <div className="inline-flex items-center gap-2 px-3 py-1.5">
           <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-          <span className="text-[11px] font-bold text-slate-800 tracking-tight font-heading">
+          <span className="text-[11px] font-bold text-slate-900 tracking-tight font-heading">
             Live Global Telemetry
           </span>
         </div>
 
         {/* Legend */}
-        <div className="hidden sm:flex items-center gap-3.5 px-3 py-1.5 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-2xs text-[11px] font-medium text-slate-600">
+        <div className="hidden sm:flex items-center gap-3.5 px-3 py-1.5 rounded-xl bg-white/60 backdrop-blur-md border-0 shadow-2xs text-[11px] font-medium text-slate-700">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-blue-600 ring-2 ring-blue-100" />
-            <span className="font-semibold text-slate-800">Primary Hub (IN)</span>
+            <span className="font-semibold text-slate-900">Primary Hub (IN)</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-emerald-100" />
@@ -256,16 +261,16 @@ export const WorldMapViewer: React.FC<WorldMapViewerProps> = ({
       </div>
 
       {/* ── SVG World Map Viewport (Cleanly separated from header) ── */}
-      <div className="w-full flex-1 min-h-[380px] sm:min-h-[440px] flex items-center justify-center p-2 sm:p-3">
+      <div className="w-full flex-1 min-h-[240px] sm:min-h-[280px] max-h-[380px] flex items-center justify-center p-2 sm:p-3">
         <svg
-          viewBox="0 0 800 500"
-          className="w-full h-full max-h-[520px] overflow-hidden rounded-2xl"
+          viewBox="0 0 800 380"
+          className="w-full h-auto max-h-[380px] overflow-hidden rounded-2xl"
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
             {/* Map Canvas Clip Boundary */}
             <clipPath id="mapCanvasClip">
-              <rect x="0" y="0" width="800" height="500" rx="16" />
+              <rect x="0" y="0" width="800" height="380" rx="16" />
             </clipPath>
             {/* Luminous Glow Filters for Active Borders & Beacons */}
             <filter id="hubGlow" x="-50%" y="-50%" width="200%" height="200%">
@@ -280,14 +285,15 @@ export const WorldMapViewer: React.FC<WorldMapViewerProps> = ({
             </filter>
           </defs>
 
-          {/* ── Seamless Flat Ocean Canvas (Clean Flat 1.6:1 Frame) ── */}
+          {/* ── Seamless Flat Ocean Canvas (Translucent Liquid Glass Frame) ── */}
           <rect
             x="0"
             y="0"
             width="800"
-            height="500"
+            height="380"
             rx="16"
-            fill="#F8FAFC"
+            fill="#FFFFFF"
+            fillOpacity="0.6"
             className="transition-colors"
           />
 
@@ -319,14 +325,14 @@ export const WorldMapViewer: React.FC<WorldMapViewerProps> = ({
             </text>
             <line
               x1={primeMeridianX}
-              y1="20"
+              y1="12"
               x2={primeMeridianX}
-              y2="480"
+              y2="368"
               stroke="#CBD5E1"
               strokeWidth="0.8"
               strokeDasharray="3 3"
             />
-            <text x={primeMeridianX + 5} y="32" fill="#94A3B8" fontSize="8" fontFamily="monospace" fontWeight="bold">
+            <text x={primeMeridianX + 5} y="25" fill="#94A3B8" fontSize="8" fontFamily="monospace" fontWeight="bold">
               0° PRIME MERIDIAN
             </text>
           </g>
@@ -386,7 +392,6 @@ export const WorldMapViewer: React.FC<WorldMapViewerProps> = ({
                   className="cursor-pointer transition-all duration-150 ease-out hover:filter"
                   filter={isHovered ? 'url(#activeBorderGlow)' : undefined}
                   onMouseEnter={e => handleCountryMouseEnter(e, code, f.name)}
-                  onMouseOver={e => handleCountryMouseEnter(e, code, f.name)}
                   onMouseLeave={handleCountryMouseLeave}
                 />
               );
@@ -493,7 +498,6 @@ export const WorldMapViewer: React.FC<WorldMapViewerProps> = ({
                 key={`beacon-${code}`}
                 className="cursor-pointer"
                 onMouseEnter={e => handleCountryMouseEnter(e, code, coords.name)}
-                onMouseOver={e => handleCountryMouseEnter(e, code, coords.name)}
                 onMouseLeave={handleCountryMouseLeave}
               >
 
@@ -678,3 +682,5 @@ export const WorldMapViewer: React.FC<WorldMapViewerProps> = ({
     </div>
   );
 };
+
+export const WorldMapViewer = React.memo(WorldMapViewerComponent);

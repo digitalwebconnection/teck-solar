@@ -12,6 +12,7 @@ import { BlogLogoutModal } from './components/BlogLogoutModal';
 import { BlogDeleteModal } from './components/BlogDeleteModal';
 import { BlogScheduleModal } from './components/BlogScheduleModal';
 import { BlogAnalyticsModal } from './components/BlogAnalyticsModal';
+import { AdminBackgroundMesh } from './components/AdminBackgroundMesh';
 import { parseLocalDatetimeToISO, getNextMinuteLocalDatetime } from './dateUtils';
 
 type Tab = 'overview' | 'blogs';
@@ -573,11 +574,14 @@ const BlogAdminPage: React.FC = () => {
   // ── Render: dashboard ─────────────────────────────────────
   return (
     <div
-      className="h-full w-full bg-[#F8FAFC] flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden"
+      className="h-full w-full bg-[#F8FAFC] flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden relative"
       data-lenis-prevent
     >
+      {/* Global Background Mesh spanning entire viewport including sidebar */}
+      <AdminBackgroundMesh />
+
       {/* Mobile Header */}
-      <div className="md:hidden bg-white border-b border-slate-200 p-4 flex items-center justify-between sticky top-0 z-30 shadow-sm shrink-0">
+      <div className="md:hidden bg-white/80 backdrop-blur-md border-b border-white/40 p-4 flex items-center justify-between sticky top-0 z-30 shadow-sm shrink-0">
         <h1 className="text-lg font-black tracking-widest text-slate-800 uppercase">Blog Admin</h1>
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -606,9 +610,9 @@ const BlogAdminPage: React.FC = () => {
       />
 
       {/* Main Content */}
-      <div className="flex flex-1 flex-col overflow-hidden relative min-w-0 min-h-0 h-full">
-        <header className="hidden md:flex w-full h-16 bg-white border-b border-slate-200 items-center justify-center shrink-0 z-10 relative">
-          <h1 className="text-sm font-black tracking-widest text-slate-800 uppercase">
+      <div className="flex flex-1 flex-col overflow-hidden relative min-w-0 min-h-0 h-full bg-transparent z-10">
+        <header className="hidden md:flex w-full h-16 bg-white/60 backdrop-blur-xl border-b border-white/60 items-center justify-center shrink-0 z-10 relative">
+          <h1 className="text-xs font-bold tracking-widest text-slate-600 uppercase">
             Blog Admin Dashboard
           </h1>
         </header>
@@ -661,7 +665,7 @@ const BlogAdminPage: React.FC = () => {
 
         <main
           id="admin-main-scroll"
-          className="flex-1 w-full overflow-y-auto overscroll-contain bg-slate-50/70 p-4 sm:p-6 md:p-8 min-h-0"
+          className="flex-1 w-full overflow-y-auto overscroll-contain bg-transparent p-4 sm:p-6 md:p-8 min-h-0 relative z-10 transform-gpu will-change-scroll"
           data-lenis-prevent
         >
           <div className="max-w-[1600px] mx-auto">

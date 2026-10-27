@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useMemo } from "react";
-import type { Blog } from "../types";
-import { getCountryName } from "../countryUtils";
+import React, { useState, useEffect, useMemo } from 'react';
+import type { Blog } from '../types';
+import { getCountryName } from '../countryUtils';
 import {
   BlogsHeader,
   BlogsStatusTabs,
@@ -9,19 +9,19 @@ import {
   BlogsTable,
   BlogsPagination,
   type BlogsTabProps,
-} from "./blogs-tab";
+} from './blogs-tab';
 
 export type { BlogsTabProps };
 
 /**
  * BlogsTab - Main Blog Management Section
  *
- * Structured modularly:
- * - BlogsHeader: Title, CSV export, and New Blog button
- * - BlogsStatusTabs: Status tabs (All, Published, Scheduled, Drafts, Trash) with badges
- * - BlogsFiltersBar: Search input, Category selector, Territory selector, Reset button
- * - BlogsBulkActions: Floating action bar for batch operations
- * - BlogsTable: Table card containing headers, states, and BlogTableRow items
+ * Streamlined into a single, cohesive, high-end master console card:
+ * - BlogsHeader: Top context bar with title, description, and primary CTAs
+ * - BlogsStatusTabs: Horizontal underline status tab navigation (Linear/Stripe standard)
+ * - BlogsFiltersBar: Full-width toolbar with search on left and dropdowns on right
+ * - BlogsBulkActions: Floating action bar for batch operations (when rows selected)
+ * - BlogsTable: Clean data table with uniform column typography and status badges
  * - BlogsPagination: Footer with post counts and pagination controls
  */
 export const BlogsTab: React.FC<BlogsTabProps> = ({
@@ -69,14 +69,12 @@ export const BlogsTab: React.FC<BlogsTabProps> = ({
     if (isAllSelected) {
       setSelectedIds([]);
     } else {
-      setSelectedIds(blogs.map((b) => b._id));
+      setSelectedIds(blogs.map(b => b._id));
     }
   };
 
   const handleToggleSelectRow = (id: string) => {
-    setSelectedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+    setSelectedIds(prev => (prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]));
   };
 
   const handleRunBulk = async (action: string) => {
@@ -98,7 +96,7 @@ export const BlogsTab: React.FC<BlogsTabProps> = ({
       if (a.isPinned && !b.isPinned) return -1;
       if (!a.isPinned && b.isPinned) return 1;
 
-      if (sortBy === "views") {
+      if (sortBy === 'views') {
         const aViews = Math.max(
           a.viewCount ?? 0,
           (a.countries || []).reduce((s: number, c) => s + (c.count || 0), 0)
@@ -107,12 +105,12 @@ export const BlogsTab: React.FC<BlogsTabProps> = ({
           b.viewCount ?? 0,
           (b.countries || []).reduce((s: number, c) => s + (c.count || 0), 0)
         );
-        return sortOrder === "asc" ? aViews - bViews : bViews - aViews;
+        return sortOrder === 'asc' ? aViews - bViews : bViews - aViews;
       }
 
       const timeA = a.date ? new Date(a.date).getTime() : 0;
       const timeB = b.date ? new Date(b.date).getTime() : 0;
-      return sortOrder === "asc" ? timeA - timeB : timeB - timeA;
+      return sortOrder === 'asc' ? timeA - timeB : timeB - timeA;
     });
   }, [blogs, sortBy, sortOrder]);
 
@@ -127,11 +125,11 @@ export const BlogsTab: React.FC<BlogsTabProps> = ({
   // Unique countries list
   const allCountries = useMemo(() => {
     const map = new Map<string, string>();
-    (stats?.topCountries || []).forEach((c) => {
+    (stats?.topCountries || []).forEach(c => {
       if (c.code) map.set(c.code.toUpperCase(), c.country || getCountryName(c.code));
     });
     blogs.forEach((b: Blog) => {
-      (b.countries || []).forEach((c) => {
+      (b.countries || []).forEach(c => {
         if (c.code) map.set(c.code.toUpperCase(), c.country || getCountryName(c.code));
       });
     });
@@ -141,25 +139,21 @@ export const BlogsTab: React.FC<BlogsTabProps> = ({
   }, [stats?.topCountries, blogs]);
 
   const hasActiveFilters =
-    Boolean(searchQuery) ||
-    categoryFilter !== "All" ||
-    countryFilter !== "All";
+    Boolean(searchQuery) || categoryFilter !== 'All' || countryFilter !== 'All';
 
   const handleClearAllFilters = () => {
-    setSearchQuery("");
-    setCategoryFilter("All");
-    setCountryFilter("All");
+    setSearchQuery('');
+    setCategoryFilter('All');
+    setCountryFilter('All');
   };
 
   const safeTotal =
-    typeof totalBlogs === "number" && !isNaN(totalBlogs)
-      ? totalBlogs
-      : blogs?.length ?? 0;
+    typeof totalBlogs === 'number' && !isNaN(totalBlogs) ? totalBlogs : (blogs?.length ?? 0);
   const safeTotalPages = Math.max(1, totalPages || 1);
-  const isTrashView = statusFilter === "trash";
+  const isTrashView = statusFilter === 'trash';
 
   return (
-    <div className="space-y-5">
+    <div className="relative overflow-hidden rounded-2xl bg-white/70 hover:bg-white/80 backdrop-blur-md border border-white/80 shadow-[0_4px_24px_-4px_rgba(15,23,42,0.06)] transition-all duration-200 flex flex-col">
       {/* 1. Header Section */}
       <BlogsHeader
         onNew={onNew}
@@ -169,14 +163,14 @@ export const BlogsTab: React.FC<BlogsTabProps> = ({
         countryFilter={countryFilter}
       />
 
-      {/* 2. Status Filter Tabs */}
+      {/* 2. Status Filter Tabs (Horizontal Underline Strip) */}
       <BlogsStatusTabs
         statusFilter={statusFilter}
         setStatusFilter={setStatusFilter}
         stats={stats}
       />
 
-      {/* 3. Search & Filters Bar */}
+      {/* 3. Search & Filters Toolbar */}
       <BlogsFiltersBar
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
@@ -190,45 +184,48 @@ export const BlogsTab: React.FC<BlogsTabProps> = ({
         onClearFilters={handleClearAllFilters}
       />
 
-      {/* 4. Floating Bulk Action Bar */}
-      <BlogsBulkActions
-        selectedCount={selectedIds.length}
+      {/* 4. Floating Bulk Action Bar (when rows are selected) */}
+      {selectedIds.length > 0 && (
+        <div className="px-6 py-2.5 border-b border-slate-200/50 bg-slate-900/5">
+          <BlogsBulkActions
+            selectedCount={selectedIds.length}
+            isTrashView={isTrashView}
+            bulkLoading={bulkLoading}
+            onClearSelection={() => setSelectedIds([])}
+            onRunBulk={handleRunBulk}
+          />
+        </div>
+      )}
+
+      {/* 5. Table Section */}
+      <BlogsTable
+        loading={loading}
+        blogs={sortedBlogs}
+        selectedIds={selectedIds}
         isTrashView={isTrashView}
-        bulkLoading={bulkLoading}
-        onClearSelection={() => setSelectedIds([])}
-        onRunBulk={handleRunBulk}
+        sortBy={sortBy}
+        sortOrder={sortOrder}
+        onToggleSort={onToggleSort}
+        onToggleSelectAll={handleToggleSelectAll}
+        onToggleSelectRow={handleToggleSelectRow}
+        onEdit={onEdit}
+        onDelete={onDelete}
+        onPermanentDelete={onPermanentDelete}
+        onRestore={onRestore}
+        onStatusChange={onStatusChange}
+        onAdjustSchedule={onAdjustSchedule}
+        onTogglePin={onTogglePin}
+        onViewAnalytics={onViewAnalytics}
       />
 
-      {/* 5. Table Card & Pagination */}
-      <div className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
-        <BlogsTable
-          loading={loading}
-          blogs={sortedBlogs}
-          selectedIds={selectedIds}
-          isTrashView={isTrashView}
-          sortBy={sortBy}
-          sortOrder={sortOrder}
-          onToggleSort={onToggleSort}
-          onToggleSelectAll={handleToggleSelectAll}
-          onToggleSelectRow={handleToggleSelectRow}
-          onEdit={onEdit}
-          onDelete={onDelete}
-          onPermanentDelete={onPermanentDelete}
-          onRestore={onRestore}
-          onStatusChange={onStatusChange}
-          onAdjustSchedule={onAdjustSchedule}
-          onTogglePin={onTogglePin}
-          onViewAnalytics={onViewAnalytics}
-        />
-
-        <BlogsPagination
-          showingCount={blogs.length}
-          totalCount={safeTotal}
-          currentPage={currentPage}
-          totalPages={safeTotalPages}
-          onPageChange={setCurrentPage}
-        />
-      </div>
+      {/* 6. Pagination Footer */}
+      <BlogsPagination
+        showingCount={blogs.length}
+        totalCount={safeTotal}
+        currentPage={currentPage}
+        totalPages={safeTotalPages}
+        onPageChange={setCurrentPage}
+      />
     </div>
   );
 };

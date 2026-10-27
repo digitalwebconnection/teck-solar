@@ -15,31 +15,34 @@ export const BlogsStatusTabs: React.FC<BlogsStatusTabsProps> = ({
   ];
 
   return (
-    <div className="flex items-center gap-1 overflow-x-auto pb-1 border-b border-slate-200">
+    <div className="px-6 flex items-center gap-1 overflow-x-auto border-b border-slate-200/60 scrollbar-none select-none">
       {statusTabs.map((t) => {
         const isActive = statusFilter === t.id;
+        const isTrash = t.id === "trash";
+   
         return (
           <button
             key={t.id}
             type="button"
             onClick={() => setStatusFilter(t.id)}
-            className={`px-3.5 py-2 text-xs font-bold rounded-lg transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`group relative py-2.5 px-3.5 text-xs font-semibold transition-all duration-150 flex items-center gap-2 cursor-pointer whitespace-nowrap border-b-2 -mb-px ${
               isActive
-                ? t.id === "trash"
-                  ? "bg-rose-50 text-rose-700 border border-rose-200 shadow-2xs"
-                  : "bg-blue-50 text-blue-700 border border-blue-200 shadow-2xs"
-                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                ? isTrash
+                  ? "border-rose-600 text-rose-700 font-bold"
+                  : "border-blue-600 text-blue-600 font-bold"
+                : "border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300"
             }`}
           >
-            <span>{t.label}</span>
+            <span className="tracking-tight">{t.label}</span>
+
             {t.count != null && (
               <span
-                className={`px-1.5 py-0.2 rounded-full text-[10px] font-black ${
+                className={`inline-flex items-center justify-center min-w-[18px] h-4.5 px-1.5 rounded-full text-[10px] font-mono font-bold transition-all ${
                   isActive
-                    ? t.id === "trash"
-                      ? "bg-rose-200 text-rose-800"
-                      : "bg-blue-200 text-blue-800"
-                    : "bg-slate-200/70 text-slate-600"
+                    ? isTrash
+                      ? "bg-rose-500/15 text-rose-700"
+                      : "bg-blue-500/15 text-blue-700"
+                    : "bg-slate-900/5 text-slate-500 group-hover:bg-slate-900/10 group-hover:text-slate-700"
                 }`}
               >
                 {t.count}
