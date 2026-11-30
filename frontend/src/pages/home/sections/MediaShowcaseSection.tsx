@@ -2,8 +2,34 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type TouchEve
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { ArrowRight, ChevronLeft, ChevronRight, Play, Sparkles, X } from 'lucide-react';
 import { showcaseItems, type ShowcaseItem, type ShowcaseMediaType } from '@/data/showcase';
+import { getSydneyDateKey, seededShuffle } from '@/utils/dailyShuffle';
 import { useReveal } from '@/hooks/useReveal';
 import { useQuoteModal } from '@/features/quote';
+
+const ENABLE_DAILY_ROTATION = true;
+const MIDNIGHT_CHECK_INTERVAL_MS = 10 * 60 * 1000;
+
+function interleaveMedia(images: ShowcaseItem[], videos: ShowcaseItem[]): ShowcaseItem[] {
+  const result: ShowcaseItem[] = [];
+  let imgIdx = 0;
+  let vidIdx = 0;
+
+  while (imgIdx < images.length || vidIdx < videos.length) {
+    if (imgIdx < images.length) {
+      result.push(images[imgIdx++]);
+    }
+    if (vidIdx < videos.length) {
+      result.push(videos[vidIdx++]);
+    }
+    const remainingImages = images.length - imgIdx;
+    const remainingVideos = videos.length - vidIdx;
+    if (remainingVideos > 0 && remainingImages > remainingVideos) {
+      result.push(images[imgIdx++]);
+    }
+  }
+
+  return result;
+}
 
 type FilterTab = 'all' | ShowcaseMediaType;
 
@@ -20,12 +46,35 @@ export default function MediaShowcaseSection() {
   const [activeFilter, setActiveFilter] = useState<FilterTab>('all');
   const [showAll, setShowAll] = useState(false);
   const [activeItem, setActiveItem] = useState<ShowcaseItem | null>(null);
+  const [dateKey, setDateKey] = useState<string>(() => getSydneyDateKey());
 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const touchStartX = useRef<number | null>(null);
   const headingId = useId();
 
-  const sortedItems = useMemo(() => [...showcaseItems].sort((a, b) => a.order - b.order), []);
+  useEffect(() => {
+    if (!ENABLE_DAILY_ROTATION) return;
+    const intervalId = window.setInterval(() => {
+      const nextKey = getSydneyDateKey();
+      setDateKey(prev => (prev !== nextKey ? nextKey : prev));
+    }, MIDNIGHT_CHECK_INTERVAL_MS);
+    return () => window.clearInterval(intervalId);
+  }, []);
+
+  const sortedItems = useMemo(() => {
+    if (!ENABLE_DAILY_ROTATION) {
+      return [...showcaseItems].sort((a, b) => a.order - b.order);
+    }
+    const shuffledImages = seededShuffle(
+      showcaseItems.filter(item => item.type === 'image'),
+      `${dateKey}-images`
+    );
+    const shuffledVideos = seededShuffle(
+      showcaseItems.filter(item => item.type === 'video'),
+      `${dateKey}-videos`
+    );
+    return interleaveMedia(shuffledImages, shuffledVideos);
+  }, [dateKey]);
 
   const filteredItems = useMemo(() => {
     if (activeFilter === 'all') return sortedItems;
@@ -185,7 +234,7 @@ export default function MediaShowcaseSection() {
 
               <h2
                 id={headingId}
-                className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-slate-900 tracking-tight leading-[1.12] mb-4"
+                className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-slate-900 font-serif tracking-tight leading-[1.12] mb-4"
               >
                 See Teck Solar in Action
               </h2>
@@ -218,7 +267,7 @@ export default function MediaShowcaseSection() {
                       setShowAll(false);
                     }}
                     className={`relative px-5 py-2 rounded-full text-sm font-heading font-semibold transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#144E9A] ${
-                      isActive ? 'text-white' : 'text-slate-600 hover:text-slate-900'
+                      isActive ? 'text-white' : 'text-slate-800 hover:text-slate-900'
                     }`}
                   >
                     {isActive && (
@@ -244,7 +293,13 @@ export default function MediaShowcaseSection() {
             <AnimatePresence mode="popLayout">
               {visibleItems.map((item, index) => {
                 const isVideo = item.type === 'video';
-                const spanClass = item.featured ? 'sm:col-span-2 sm:row-span-2 h-full' : 'h-full';
+                const isFeaturedSlot =
+                  activeFilter === 'all'
+                    ? ENABLE_DAILY_ROTATION
+                      ? index === 1
+                      : item.featured
+                    : false;
+                const spanClass = isFeaturedSlot ? 'sm:col-span-2 sm:row-span-2 h-full' : 'h-full';
 
                 return (
                   <motion.button
@@ -271,27 +326,15 @@ export default function MediaShowcaseSection() {
                     whileHover={{ y: -4 }}
                     className={`group relative w-full overflow-hidden rounded-xl sm:rounded-xl bg-slate-900 border border-slate-200/80 shadow-sm hover:shadow-2xl hover:shadow-[#144E9A]/15 hover:border-[#144E9A]/30 transition-shadow duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#144E9A] ${spanClass}`}
                   >
-                    {isVideo ? (
-                      <video
-                        src={visible ? `${item.src}#t=0.5` : undefined}
-                        preload={visible ? 'metadata' : 'none'}
-                        muted
-                        playsInline
-                        width={item.width}
-                        height={item.height}
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
-                    ) : (
-                      <img
-                        src={item.src}
-                        alt={item.alt}
-                        width={item.width}
-                        height={item.height}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
-                    )}
+                    <img
+                      src={isVideo ? item.poster : item.src}
+                      alt={item.alt}
+                      width={item.width}
+                      height={item.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-fill transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
 
                     {/* Subtle hover darken only, zero text */}
                     <div
@@ -354,11 +397,11 @@ export default function MediaShowcaseSection() {
           ref={dialogRef}
           closedby="any"
           aria-label={activeItem?.alt || 'Media preview'}
-          className="showcase-lightbox m-auto w-[min(94vw,960px)] max-h-[92dvh] bg-slate-950 text-white rounded-2xl sm:rounded-3xl p-0 border border-white/15 shadow-2xl overflow-hidden"
+          className="showcase-lightbox m-auto w-fit max-w-[92vw] max-h-[90dvh] bg-transparent text-white rounded-xl sm:rounded-xl p-0 border-0 shadow-2xl overflow-hidden"
         >
           {activeItem && (
             <div
-              className="relative flex flex-col max-h-[92dvh]"
+              className="relative flex items-center justify-center rounded-xl sm:rounded-xl overflow-hidden border border-white/15 bg-black"
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
@@ -381,52 +424,52 @@ export default function MediaShowcaseSection() {
               </div>
 
               {/* Media Stage */}
-              <div className="relative flex-1 flex items-center justify-center bg-black min-h-[280px] overflow-hidden">
-                {activeItem.type === 'video' ? (
-                  <video
-                    key={activeItem.id}
+              {activeItem.type === 'video' ? (
+                <video
+                  key={activeItem.id}
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="none"
+                  poster={activeItem.poster}
+                  width={activeItem.width}
+                  height={activeItem.height}
+                  className="block max-h-[86dvh] max-w-[90vw] w-auto h-auto object-fill bg-black"
+                >
+                  <source src={activeItem.src} type="video/mp4" />
+                </video>
+              ) : (
+                <>
+                  <img
                     src={activeItem.src}
-                    controls
-                    autoPlay
-                    playsInline
-                    preload="none"
+                    alt={activeItem.alt}
                     width={activeItem.width}
                     height={activeItem.height}
-                    className="w-full max-h-[86dvh] object-contain bg-black"
+                    className="block max-h-[86dvh] max-w-[90vw] w-auto h-auto object-contain select-none"
                   />
-                ) : (
-                  <>
-                    <img
-                      src={activeItem.src}
-                      alt={activeItem.alt}
-                      width={activeItem.width}
-                      height={activeItem.height}
-                      className="w-full max-h-[86dvh] object-contain select-none"
-                    />
 
-                    {imageItems.length > 1 && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => navigateImage(-1)}
-                          aria-label="Previous creative"
-                          className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-950/75 hover:bg-[#144E9A] text-white border border-white/15 backdrop-blur-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                        >
-                          <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => navigateImage(1)}
-                          aria-label="Next creative"
-                          className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-950/75 hover:bg-[#144E9A] text-white border border-white/15 backdrop-blur-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                        >
-                          <ChevronRight className="w-5 h-5" aria-hidden="true" />
-                        </button>
-                      </>
-                    )}
-                  </>
-                )}
-              </div>
+                  {imageItems.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => navigateImage(-1)}
+                        aria-label="Previous creative"
+                        className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-950/75 hover:bg-[#144E9A] text-white border border-white/15 backdrop-blur-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      >
+                        <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => navigateImage(1)}
+                        aria-label="Next creative"
+                        className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-950/75 hover:bg-[#144E9A] text-white border border-white/15 backdrop-blur-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      >
+                        <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                      </button>
+                    </>
+                  )}
+                </>
+              )}
             </div>
           )}
         </dialog>
