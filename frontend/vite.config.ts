@@ -27,6 +27,30 @@ export default defineConfig({
   },
 
   build: {
-    sourcemap: true,
+    sourcemap: false,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: "react-vendor",
+              test: /node_modules[\\/](react|react-dom|react-router-dom|scheduler)/,
+            },
+            {
+              name: "animation-vendor",
+              test: /node_modules[\\/](gsap|@gsap|motion|framer-motion|lenis)/,
+            },
+            {
+              name: "icons-vendor",
+              test: /node_modules[\\/]lucide-react/,
+            },
+            {
+              name: "editor-vendor",
+              test: /node_modules[\\/](@tiptap|prosemirror|orderedmap|rope-sequence|w3c-keyname|linkifyjs)/,
+            },
+          ],
+        },
+      },
+    },
   },
 });

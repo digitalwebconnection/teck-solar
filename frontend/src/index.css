@@ -212,6 +212,35 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Native <dialog> lightbox scroll containment (prevent page scroll underneath) */
+dialog.showcase-lightbox:modal {
+  overscroll-behavior: contain;
+}
+dialog.showcase-lightbox::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(2, 6, 23, 0.88);
+  backdrop-filter: blur(6px);
+}
+
+/* Staggered scroll-reveal utility respecting reduced motion */
+.showcase-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+}
+.showcase-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 @theme inline {
   --animate-shiny-text: shiny-text 8s infinite;
   --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;

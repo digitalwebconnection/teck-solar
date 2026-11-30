@@ -5,6 +5,7 @@ import ShowcaseSection from './sections/ShowcaseSection';
 import ServicesGrid from './sections/ServicesGrid';
 import ProcessSection from './sections/ProcessSection';
 import TestimonialsSection from './sections/TestimonialsSection';
+import MediaShowcaseSection from './sections/MediaShowcaseSection';
 import FaqSection from './sections/FaqSection';
 
 export default function HomePage() {
@@ -17,6 +18,7 @@ export default function HomePage() {
       <ServicesGrid />
       <ProcessSection />
       <TestimonialsSection />
+      <MediaShowcaseSection />
       <FaqSection />
     </>
   );
