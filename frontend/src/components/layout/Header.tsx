@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 import { useQuoteModal } from "@/features/quote";
+import { ENABLE_BLOG_ADMIN } from "@/config";
 import { Button } from "../ui/button";
 
 interface NavChild {
@@ -82,7 +83,7 @@ const navLinks: NavItem[] = [
       },
     ],
   },
-  { label: "Blog", path: "/blog" },
+  ...(ENABLE_BLOG_ADMIN ? [{ label: "Blog", path: "/blog" }] : []),
   { label: "Contact Us", path: "/contact" },
 ];
 

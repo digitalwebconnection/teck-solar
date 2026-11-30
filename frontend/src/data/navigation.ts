@@ -1,3 +1,5 @@
+import { ENABLE_BLOG_ADMIN } from "@/config";
+
 export interface NavChild {
   label: string;
   path: string;
@@ -76,7 +78,7 @@ export const navLinks: NavItem[] = [
       },
     ],
   },
-  { label: "Blog", path: "/blog" },
+  ...(ENABLE_BLOG_ADMIN ? [{ label: "Blog", path: "/blog" }] : []),
   { label: "Contact Us", path: "/contact" },
 ];
 
@@ -84,7 +86,7 @@ export const footerQuickLinks = [
   { label: "Home", path: "/" },
   { label: "About Us", path: "/about" },
   { label: "Services", path: "/services" },
-  { label: "Blog", path: "/blog" },
+  ...(ENABLE_BLOG_ADMIN ? [{ label: "Blog", path: "/blog" }] : []),
   { label: "Contact Us", path: "/contact" },
 ];
 

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { QuoteModalProvider } from '@/features/quote';
 import { ReactLenis } from 'lenis/react';
+import { ENABLE_BLOG_ADMIN } from '@/config';
 
 export interface ProvidersProps {
   children: ReactNode;
@@ -9,7 +10,7 @@ export interface ProvidersProps {
 
 export function AppProviders({ children }: ProvidersProps) {
   const location = useLocation();
-  const isAdmin = location.pathname.startsWith('/admin');
+  const isAdmin = ENABLE_BLOG_ADMIN && location.pathname.startsWith('/admin');
 
   return (
     <QuoteModalProvider>

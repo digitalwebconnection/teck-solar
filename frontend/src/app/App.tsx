@@ -6,10 +6,11 @@ import { PageTransitionProvider } from '@/components/layout/BlackCurtainTransiti
 import { QuoteModal } from '@/components/shared';
 import { AppProviders } from './providers';
 import { AppRoutes } from './router';
+import { ENABLE_BLOG_ADMIN } from '@/config';
 
 function AppLayout() {
   const location = useLocation();
-  const isAdmin = location.pathname.startsWith('/admin');
+  const isAdmin = ENABLE_BLOG_ADMIN && location.pathname.startsWith('/admin');
 
   useEffect(() => {
     if (isAdmin) {

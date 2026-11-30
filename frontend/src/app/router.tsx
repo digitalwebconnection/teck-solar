@@ -17,10 +17,11 @@ import PrivacyPage from '@/pages/legal/PrivacyPage';
 import TermsPage from '@/pages/legal/TermsPage';
 import BlogPage, { BlogDetailPage } from '@/pages/blog';
 import BlogAdminPage from '@/blog-admin/BlogAdminPage';
+import { ENABLE_BLOG_ADMIN } from '@/config';
 
 export function AppRoutes() {
   const location = useLocation();
-  const isAdmin = location.pathname.startsWith('/admin');
+  const isAdmin = ENABLE_BLOG_ADMIN && location.pathname.startsWith('/admin');
 
   if (isAdmin) {
     return (
@@ -54,8 +55,12 @@ export function AppRoutes() {
           <Route path="/resources/cec-consumer-guide" element={<CECConsumerGuidePage />} />
 
           {/* Blog Routes */}
-          <Route path="/blog" element={<BlogPage />} />
-          <Route path="/blog/:slug" element={<BlogDetailPage />} />
+          {ENABLE_BLOG_ADMIN && (
+            <>
+              <Route path="/blog" element={<BlogPage />} />
+              <Route path="/blog/:slug" element={<BlogDetailPage />} />
+            </>
+          )}
           
           {/* Company & Legal Routes */}
           <Route path="/contact" element={<ContactPage />} />
