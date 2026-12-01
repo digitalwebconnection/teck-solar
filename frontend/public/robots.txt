@@ -6,4 +6,4 @@ Disallow: /ODATrial/
 Disallow: /*.json$
 
 # Sitemaps
-Sitemap: https://tecksolar.com.au/sitemap.xml
+Sitemap: https://teck-solar.com.au/sitemap.xml
