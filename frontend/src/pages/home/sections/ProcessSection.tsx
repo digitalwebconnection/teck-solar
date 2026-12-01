@@ -84,7 +84,7 @@ function ProcessCardItem({
   return (
     <motion.div
       ref={cardRef}
-      className={`absolute w-[360px] p-8 bg-white/90 backdrop-blur-xl border rounded-3xl shadow-2xl z-10 group overflow-hidden transition-all duration-500 ${
+      className={`absolute w-90 p-8 bg-white/90 backdrop-blur-xl border rounded-3xl shadow-2xl z-10 group overflow-hidden transition-all duration-500 ${
         isActive
           ? "border-[#E56D00]/50 shadow-[0_20px_50px_rgba(229,109,0,0.18)]"
           : "border-slate-200/60"
@@ -109,11 +109,13 @@ function ProcessCardItem({
         <img
           src={step.image}
           alt={step.title}
+          loading="lazy"
+          decoding="async"
           className={`w-full h-full object-cover transition-transform duration-1000 ${
             isActive ? "scale-100" : "scale-105 group-hover:scale-100"
           }`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/30" />
+        <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/50 to-black/30" />
       </div>
 
       {/* Card Content */}
@@ -204,6 +206,8 @@ function MobileProcessCardItem({
         <img
           src={step.image}
           alt={step.title}
+          loading="lazy"
+          decoding="async"
           className={`w-full h-full object-cover transition-transform duration-1000 ${
             isActive ? "scale-100" : "scale-105 group-hover:scale-100"
           }`}
@@ -267,15 +271,15 @@ export default function ProcessSection() {
       >
         <div className="flex flex-col items-center justify-center text-center mb-10">
           <div className="flex items-center gap-3 mb-6">
-            <span className="w-10 h-0.5 bg-gradient-to-r from-transparent to-[#E56D00] rounded-full" />
+            <span className="w-10 h-0.5 bg-linear-to-r from-transparent to-[#E56D00] rounded-full" />
             <span className="text-sm font-heading font-bold uppercase tracking-[0.2em] text-[#E56D00]">
               Our Process
             </span>
-            <span className="w-10 h-0.5 bg-gradient-to-l from-transparent to-[#E56D00] rounded-full" />
+            <span className="w-10 h-0.5 bg-linear-to-l from-transparent to-[#E56D00] rounded-full" />
           </div>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-extrabold text-slate-900 tracking-tight leading-[1.1]">
             The Journey To
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#144E9A] to-[#E56D00]">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-[#144E9A] to-[#E56D00]">
               {" "}
               Solar Power
             </span>
@@ -290,7 +294,7 @@ export default function ProcessSection() {
       {/* Interactive Path Section */}
       <div
         ref={ref}
-        className="relative w-full mx-auto max-w-[1100px] h-[1400px] my-8 hidden lg:block"
+        className="relative w-full mx-auto max-w-275 h-350 my-8 hidden lg:block"
       >
         {/* The Animated SVG Stroke */}
         <LinePath

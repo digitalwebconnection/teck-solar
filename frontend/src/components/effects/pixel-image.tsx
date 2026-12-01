@@ -84,6 +84,8 @@ export function PixelImage({
     <div className={cn("relative overflow-hidden group bg-slate-950", className)}>
       <img 
         src={currentSrc} 
+        loading="lazy"
+        decoding="async"
         className={cn(
           "absolute inset-0 w-full h-full object-cover transition-all duration-[2000ms]",
           grayscaleAnimation ? "grayscale group-hover:grayscale-0" : ""

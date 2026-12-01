@@ -13,14 +13,14 @@ interface AdminBackgroundMeshProps {
  * subtle ambient solar mesh glows, and precision telemetry accents.
  */
 export const AdminBackgroundMesh: React.FC<AdminBackgroundMeshProps> = ({
-  imageSrc = '/images/solar-installation.jpg',
+  imageSrc = '/images/solar-installation.webp',
   className = '',
 }) => {
   const [currentImg, setCurrentImg] = useState(imageSrc);
 
   const handleImgError = () => {
     // Graceful fallback cascade to ensure an authentic solar image is always loaded
-    if (currentImg === '/images/solar-installation.jpg') {
+    if (currentImg === '/images/solar-installation.webp') {
       setCurrentImg('/images/hero/hero-desktop1.webp');
     } else if (currentImg === '/images/hero/hero-desktop1.webp') {
       setCurrentImg('/images/banners/commercial-solar.webp');

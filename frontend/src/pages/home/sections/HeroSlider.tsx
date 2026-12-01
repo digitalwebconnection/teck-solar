@@ -42,6 +42,9 @@ export default function HeroSlider() {
             <img
               src={slide.mobile}
               alt=""
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : "auto"}
+              decoding="async"
               className="w-full h-full object-fill"
             />
           </picture>

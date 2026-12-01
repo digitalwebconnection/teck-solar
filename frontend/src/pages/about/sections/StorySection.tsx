@@ -54,7 +54,7 @@ export default function StorySection() {
               <div className="relative group overflow-hidden rounded-[1.5rem] shadow-xl w-full max-w-lg ml-auto h-[200px] lg:h-[280px]">
                 <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
                 <img 
-                  src="/images/solar-installation.jpg" 
+                  src="/images/solar-installation.webp" 
                   alt="Residential Solar Installation" 
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
