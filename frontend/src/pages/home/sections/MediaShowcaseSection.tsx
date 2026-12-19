@@ -207,12 +207,12 @@ export default function MediaShowcaseSection() {
       >
         {/* Subtle ambient background accents */}
         <div
-          aria-hidden="true"
-          className="absolute top-0 left-1/4 w-[520px] h-[520px] bg-[#144E9A]/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2"
+          aria-hidden="true"  
+          className="absolute top-0 left-1/4 w-130 h-130 bg-[#144E9A]/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2"
         />
         <div
           aria-hidden="true"
-          className="absolute bottom-0 right-1/4 w-[460px] h-[460px] bg-[#F38335]/5 rounded-full blur-3xl pointer-events-none translate-y-1/2"
+          className="absolute bottom-0 right-1/4 w-115 h-115 bg-[#F38335]/5 rounded-full blur-3xl pointer-events-none translate-y-1/2"
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -234,7 +234,7 @@ export default function MediaShowcaseSection() {
 
               <h2
                 id={headingId}
-                className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-slate-900 font-serif tracking-tight leading-[1.12] mb-4"
+                className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-slate-900 tracking-tight leading-[1.12] mb-4"
               >
                 See Teck Solar in Action
               </h2>
@@ -381,7 +381,7 @@ export default function MediaShowcaseSection() {
             <button
               type="button"
               onClick={openQuoteModal}
-              className="group inline-flex items-center gap-3 px-7 py-4 rounded-full bg-[#144E9A] hover:bg-[#103B74] text-white font-heading font-bold text-base shadow-lg shadow-[#144E9A]/20 hover:shadow-xl hover:shadow-[#144E9A]/30 transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#144E9A]"
+              className="group inline-flex items-center gap-3 px-7 py-4 rounded-full bg-[#144E9A] hover:bg-brand-blue-600 text-white font-heading font-bold text-base shadow-lg shadow-[#144E9A]/20 hover:shadow-xl hover:shadow-[#144E9A]/30 transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#144E9A]"
             >
               <span>Get Your Free Solar Quote</span>
               <ArrowRight

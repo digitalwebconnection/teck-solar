@@ -163,10 +163,10 @@ export default function BlogDetailPage() {
           </p>
           <Link
             to="/blog"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#14488C] text-white text-sm font-bold rounded-xl hover:bg-[#103B74] transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#14488C] text-white text-sm font-bold rounded-xl hover:bg-brand-blue-600 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Return to Blog Directory</span>
+            <span>Return to Blog Directory</span> 
           </Link>
         </div>
       )}
@@ -222,7 +222,7 @@ export default function BlogDetailPage() {
 
           {/* Featured Image */}
           {blog.featureImage && (
-            <div className="w-full h-72 sm:h-96 lg:h-[450px] rounded-3xl overflow-hidden mb-12 shadow-md bg-slate-100">
+            <div className="w-full h-72 sm:h-96 lg:h-112.5 rounded-3xl overflow-hidden mb-12 shadow-md bg-slate-100">
               <img
                 src={blog.featureImage}
                 alt={blog.title}
@@ -254,7 +254,7 @@ export default function BlogDetailPage() {
             </div>
             <button
               onClick={handleCopyLink}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#F38335] text-white text-xs font-bold rounded-xl hover:bg-[#DE6C1E] transition-colors cursor-pointer shadow-md shadow-[#F38335]/20"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#F38335] text-white text-xs font-bold rounded-xl hover:bg-primary-600 transition-colors cursor-pointer shadow-md shadow-[#F38335]/20"
             >
               <Share2 className="w-3.5 h-3.5" />
               <span>{copied ? "Link Copied!" : "Share Article"}</span>

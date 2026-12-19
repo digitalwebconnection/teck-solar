@@ -258,7 +258,7 @@ export default function Footer() {
             </Link>
             <span className="text-slate-700">•</span>
             <Link
-              to="/privacy"
+              to="/privacy-policy"
               className="hover:text-primary-600 transition-colors"
             >
               Privacy Policy

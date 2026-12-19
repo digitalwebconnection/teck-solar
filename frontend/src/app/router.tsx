@@ -64,7 +64,8 @@ export function AppRoutes() {
           
           {/* Company & Legal Routes */}
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/privacy-policy" element={<PrivacyPage />} />
+          <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
           <Route path="/terms" element={<TermsPage />} />
 
           {/* 404 Fallback */}

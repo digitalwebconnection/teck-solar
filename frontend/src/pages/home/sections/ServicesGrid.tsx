@@ -11,12 +11,12 @@ export default function ServicesGrid() {
       ref={ref}
     >
       {/* Premium Background Grid Pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-slate-50/50 to-slate-50 pointer-events-none" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-size-[24px_24px]"></div>
+      <div className="absolute inset-0 bg-linear-to-b from-transparent via-slate-50/50 to-slate-50 pointer-events-none" />
 
       {/* Subtle Background Glows */}
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-brand-blue-100/40 rounded-full blur-[100px] pointer-events-none transform translate-x-1/3 -translate-y-1/3" />
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#E56D00]/10 rounded-full blur-[100px] pointer-events-none transform -translate-x-1/3 translate-y-1/3" />
+      <div className="absolute top-0 right-0 w-200 h-200 bg-brand-blue-100/40 rounded-full blur-[100px] pointer-events-none transform translate-x-1/3 -translate-y-1/3" />
+      <div className="absolute bottom-0 left-0 w-150 h-150 bg-[#E56D00]/10 rounded-full blur-[100px] pointer-events-none transform -translate-x-1/3 translate-y-1/3" />
 
       <div className="max-w-7xl mx-auto w-full relative z-10">
         {/* Premium Section Header */}
@@ -26,16 +26,16 @@ export default function ServicesGrid() {
           }`}
         >
           <div className="flex items-center gap-3 mb-6">
-            <span className="w-10 h-0.5 bg-gradient-to-r from-transparent to-brand-blue-500 rounded-full" />
+            <span className="w-10 h-0.5 bg-linear-to-r from-transparent to-brand-blue-500 rounded-full" />
             <span className="text-sm font-heading font-bold uppercase tracking-[0.2em] text-brand-blue-600">
               What We Offer
             </span>
-            <span className="w-10 h-0.5 bg-gradient-to-l from-transparent to-brand-blue-500 rounded-full" />
+            <span className="w-10 h-0.5 bg-linear-to-l from-transparent to-brand-blue-500 rounded-full" />
           </div>
 
           <h2 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-heading font-extrabold text-slate-900 tracking-tight leading-[1.1] mb-6">
             Our Premium{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#144E9A] to-[#E56D00]">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-[#144E9A] to-[#E56D00]">
               Services
             </span>
           </h2>

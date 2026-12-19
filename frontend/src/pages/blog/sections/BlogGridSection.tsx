@@ -209,7 +209,7 @@ export default function BlogGridSection() {
                 setSearchQuery("");
                 setSelectedCategory("All");
               }}
-              className="px-5 py-2.5 bg-[#14488C] text-white text-sm font-bold rounded-xl hover:bg-[#103B74] transition-colors cursor-pointer"
+              className="px-5 py-2.5 bg-[#14488C] text-white text-sm font-bold rounded-xl hover:bg-brand-blue-600 transition-colors cursor-pointer"
             >
               Reset Filters
             </button>
@@ -226,7 +226,7 @@ export default function BlogGridSection() {
                 <Link to={`/blog/${featuredPost.slug}`} className="block">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
                     {/* Featured Image */}
-                    <div className="lg:col-span-7 h-64 sm:h-80 lg:h-auto min-h-[300px] overflow-hidden relative">
+                    <div className="lg:col-span-7 h-64 sm:h-80 lg:h-auto min-h-75 overflow-hidden relative">
                       <img
                         src={featuredPost.featureImage || "/images/banners/residential-solar.webp"}
                         alt={featuredPost.title}

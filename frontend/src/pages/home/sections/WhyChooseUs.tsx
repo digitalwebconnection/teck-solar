@@ -88,7 +88,7 @@ export default function WhyChooseUs() {
 
   return (
     <section
-      className="relative py-20 sm:py-24 lg:py-24 bg-gradient-to-br from-slate-50 via-white to-brand-blue-50/40 overflow-hidden"
+      className="relative py-20 sm:py-24 lg:py-24 bg-linear-to-br from-slate-50 via-white to-brand-blue-50/40 overflow-hidden"
       ref={ref}
     >
       {/* Ambient solar glows */}
@@ -103,16 +103,16 @@ export default function WhyChooseUs() {
           }`}
         >
           <div className="flex items-center justify-center gap-3 mb-6">
-            <span className="w-10 h-0.5 bg-gradient-to-r from-transparent to-[#E56D00] rounded-full" />
+            <span className="w-10 h-0.5 bg-linear-to-r from-transparent to-[#E56D00] rounded-full" />
             <span className="text-sm font-heading font-bold uppercase tracking-[0.2em] text-[#E56D00]">
               Why Choose Us
             </span>
-            <span className="w-10 h-0.5 bg-gradient-to-l from-transparent to-[#E56D00] rounded-full" />
+            <span className="w-10 h-0.5 bg-linear-to-l from-transparent to-[#E56D00] rounded-full" />
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-heading font-extrabold text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-extrabold text-slate-900 tracking-tight leading-tight">
             Premium Solar{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#144E9A] to-[#E56D00]">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-[#144E9A] to-[#E56D00]">
               Excellence
             </span>
           </h2>
@@ -126,7 +126,7 @@ export default function WhyChooseUs() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto w-full">
           {/* Quality Installations */}
           <div
-            className={`col-span-1 md:col-span-1 relative overflow-hidden rounded-md bg-gradient-to-br from-[#144E9A]/10 to-[#144E9A]/5 border border-[#144E9A]/20 shadow-sm p-6 flex flex-col justify-end group hover:from-[#144E9A]/20 hover:to-[#144E9A]/10 transition-all duration-500 hover:border-[#144E9A]/30 hover:shadow-xl hover:-translate-y-1.5 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+            className={`col-span-1 md:col-span-1 relative overflow-hidden rounded-md bg-linear-to-br from-[#144E9A]/10 to-[#144E9A]/5 border border-[#144E9A]/20 shadow-sm p-6 flex flex-col justify-end group hover:from-[#144E9A]/20 hover:to-[#144E9A]/10 transition-all duration-500 hover:border-[#144E9A]/30 hover:shadow-xl hover:-translate-y-1.5 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
             style={{ transitionDelay: "0ms" }}
           >
             <div className="absolute -top-24 -right-24 w-48 h-48 bg-[#144E9A]/20 blur-3xl group-hover:bg-[#144E9A]/30 transition-all duration-700 rounded-full group-hover:scale-125" />
@@ -145,7 +145,7 @@ export default function WhyChooseUs() {
 
           {/* Simple & Easy */}
           <div
-            className={`col-span-1 md:col-span-2 relative overflow-hidden rounded-md bg-gradient-to-br from-[#E56D00]/10 to-[#E56D00]/5 border border-[#E56D00]/20 shadow-sm p-6 flex flex-col justify-end group hover:from-[#E56D00]/20 hover:to-[#E56D00]/10 transition-all duration-500 hover:border-[#E56D00]/30 hover:shadow-xl hover:-translate-y-1.5 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+            className={`col-span-1 md:col-span-2 relative overflow-hidden rounded-md bg-linear-to-br from-[#E56D00]/10 to-[#E56D00]/5 border border-[#E56D00]/20 shadow-sm p-6 flex flex-col justify-end group hover:from-[#E56D00]/20 hover:to-[#E56D00]/10 transition-all duration-500 hover:border-[#E56D00]/30 hover:shadow-xl hover:-translate-y-1.5 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
             style={{ transitionDelay: "100ms" }}
           >
             <div className="absolute -top-32 -left-32 w-64 h-64 bg-[#E56D00]/20 blur-3xl group-hover:bg-[#E56D00]/30 transition-all duration-700 rounded-full group-hover:scale-125" />
@@ -164,7 +164,7 @@ export default function WhyChooseUs() {
 
           {/* SAA Accredited */}
           <div
-            className={`col-span-1 md:col-span-2 relative overflow-hidden rounded-md bg-gradient-to-br from-[#E56D00]/10 to-[#E56D00]/5 border border-[#E56D00]/20 shadow-sm p-6 flex flex-col justify-end group hover:from-[#E56D00]/20 hover:to-[#E56D00]/10 transition-all duration-500 hover:border-[#E56D00]/30 hover:shadow-xl hover:-translate-y-1.5 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+            className={`col-span-1 md:col-span-2 relative overflow-hidden rounded-md bg-linear-to-br from-[#E56D00]/10 to-[#E56D00]/5 border border-[#E56D00]/20 shadow-sm p-6 flex flex-col justify-end group hover:from-[#E56D00]/20 hover:to-[#E56D00]/10 transition-all duration-500 hover:border-[#E56D00]/30 hover:shadow-xl hover:-translate-y-1.5 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
             style={{ transitionDelay: "200ms" }}
           >
             <div className="absolute -bottom-32 -right-32 w-64 h-64 bg-[#E56D00]/20 blur-3xl group-hover:bg-[#E56D00]/30 transition-all duration-700 rounded-full group-hover:scale-125" />
@@ -183,7 +183,7 @@ export default function WhyChooseUs() {
 
           {/* Premium Products */}
           <div
-            className={`col-span-1 md:col-span-1 relative overflow-hidden rounded-md bg-gradient-to-br from-[#144E9A]/10 to-[#144E9A]/5 border border-[#144E9A]/20 shadow-sm p-6 flex flex-col justify-end group hover:from-[#144E9A]/20 hover:to-[#144E9A]/10 transition-all duration-500 hover:border-[#144E9A]/30 hover:shadow-xl hover:-translate-y-1.5 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+            className={`col-span-1 md:col-span-1 relative overflow-hidden rounded-md bg-linear-to-br from-[#144E9A]/10 to-[#144E9A]/5 border border-[#144E9A]/20 shadow-sm p-6 flex flex-col justify-end group hover:from-[#144E9A]/20 hover:to-[#144E9A]/10 transition-all duration-500 hover:border-[#144E9A]/30 hover:shadow-xl hover:-translate-y-1.5 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
             style={{ transitionDelay: "300ms" }}
           >
             <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-[#144E9A]/20 blur-3xl group-hover:bg-[#144E9A]/30 transition-all duration-700 rounded-full group-hover:scale-125" />

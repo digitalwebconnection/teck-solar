@@ -11,8 +11,8 @@ export default function FaqSection() {
       ref={ref}
     >
       {/* Background ambient glows */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-blue-50/50 rounded-full blur-3xl pointer-events-none transform translate-x-1/3 -translate-y-1/3" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#E56D00]/5 rounded-full blur-3xl pointer-events-none transform -translate-x-1/3 translate-y-1/3" />
+      <div className="absolute top-0 right-0 w-150 h-150 bg-brand-blue-50/50 rounded-full blur-3xl pointer-events-none transform translate-x-1/3 -translate-y-1/3" />
+      <div className="absolute bottom-0 left-0 w-125 h-125 bg-[#E56D00]/5 rounded-full blur-3xl pointer-events-none transform -translate-x-1/3 translate-y-1/3" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
@@ -24,7 +24,7 @@ export default function FaqSection() {
             }`}
           >
             <div className="flex items-center gap-3 mb-6">
-              <span className="w-10 h-0.5 bg-gradient-to-r from-transparent to-brand-blue-500 rounded-full" />
+              <span className="w-10 h-0.5 bg-linear-to-r from-transparent to-brand-blue-500 rounded-full" />
               <span className="text-sm font-heading font-bold uppercase tracking-[0.2em] text-brand-blue-600">
                 Got Questions?
               </span>

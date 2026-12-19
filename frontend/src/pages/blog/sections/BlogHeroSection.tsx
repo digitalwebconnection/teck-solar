@@ -4,8 +4,8 @@ export default function BlogHeroSection() {
   return (
     <div className="bg-[#FAFAFA] border-b border-slate-200/60 pt-12 pb-16 lg:pt-16 lg:pb-20 relative overflow-hidden">
       {/* Background Subtle Gradient Accents */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-[#F38335]/10 via-transparent to-transparent rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-[#14488C]/10 via-transparent to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-125 h-125 bg-linear-to-bl from-[#F38335]/10 via-transparent to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-125 h-125 bg-linear-to-tr from-[#14488C]/10 via-transparent to-transparent rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14">
@@ -54,14 +54,14 @@ export default function BlogHeroSection() {
 
           {/* Right Column: Visual Feature Card */}
           <div className="w-full lg:w-5/12 relative flex items-center justify-center">
-            <div className="relative w-full max-w-md bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-7 shadow-xl shadow-slate-900/5 rotate-[1deg] hover:rotate-0 transition-transform duration-500">
+            <div className="relative w-full max-w-md bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-7 shadow-xl shadow-slate-900/5 rotate-1 hover:rotate-0 transition-transform duration-500">
               <div className="w-full h-44 sm:h-52 rounded-2xl overflow-hidden mb-5 relative group">
                 <img
                   src="/images/banners/residential-solar.webp"
                   alt="Teck Solar Knowledge Hub"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-slate-950/60 via-transparent to-transparent" />
                 <span className="absolute bottom-3 left-3 bg-[#F38335] text-white text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md shadow-sm">
                   Featured Topic
                 </span>
